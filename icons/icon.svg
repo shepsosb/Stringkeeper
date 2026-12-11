@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f1a16"/>
+      <stop offset="100%" stop-color="#0d0c0b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Subtle fretboard inlays & 6 shimmering bronze strings -->
+  <g stroke="url(#gold)" stroke-linecap="round">
+    <line x1="156" y1="76" x2="156" y2="436" stroke-width="10" opacity="0.95"/>
+    <line x1="196" y1="76" x2="196" y2="436" stroke-width="8.5" opacity="0.88"/>
+    <line x1="236" y1="76" x2="236" y2="436" stroke-width="7.2" opacity="0.82"/>
+    <line x1="276" y1="76" x2="276" y2="436" stroke-width="6" opacity="0.78"/>
+    <line x1="316" y1="76" x2="316" y2="436" stroke-width="5" opacity="0.72"/>
+    <line x1="356" y1="76" x2="356" y2="436" stroke-width="4" opacity="0.68"/>
+  </g>
+  <!-- Guitar pick emblem -->
+  <path d="M256 126c64 0 118 28 118 82 0 74-64 152-118 182-54-30-118-108-118-182 0-54 54-82 118-82z" fill="#171411" fill-opacity="0.78" stroke="url(#gold)" stroke-width="14"/>
+  <!-- 4 guitar indicator dots inside pick -->
+  <circle cx="212" cy="212" r="14" fill="#f59e0b"/>
+  <circle cx="256" cy="212" r="14" fill="#ef4444"/>
+  <circle cx="300" cy="212" r="14" fill="#10b981"/>
+  <circle cx="256" cy="264" r="14" fill="#38bdf8"/>
+</svg>

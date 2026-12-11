@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <title>StringKeeper — Guitar Maintenance & Practice</title>
+
+  <!-- iPhone / iOS Home Screen PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="StringKeeper" />
+  <meta name="theme-color" content="#0d0c0b" id="meta-theme-color" />
+  <meta name="description" content="Track guitar string changes, maintenance reminders, and daily playing time across your four guitars." />
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Sticky iOS-style Header -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1 class="brand-title">StringKeeper</h1>
+            <p class="brand-sub" id="header-subtitle">4 Guitars · Ready to play</p>
+          </div>
+        </div>
+        <button type="button" id="header-alert-btn" class="alert-pill hidden" aria-label="View string reminders"></button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main id="main-content" class="main-content" role="main"></main>
+
+    <!-- Floating Undo Toast -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite">
+      <span id="toast-msg" class="toast-msg"></span>
+      <button type="button" id="toast-action" class="toast-action hidden">Undo</button>
+    </div>
+
+    <!-- Native iOS-style Bottom Tab Bar -->
+    <nav class="tab-bar" aria-label="Primary navigation">
+      <button type="button" class="tab-btn active" data-tab="play" aria-label="Play & Log">
+        <span class="tab-icon" id="tab-icon-play"></span>
+        <span class="tab-label">Play</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="strings" aria-label="String Maintenance">
+        <span class="tab-icon" id="tab-icon-strings"></span>
+        <span class="tab-badge hidden" id="strings-badge"></span>
+        <span class="tab-label">Strings</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="year" aria-label="Yearly Practice">
+        <span class="tab-icon" id="tab-icon-year"></span>
+        <span class="tab-label">Year</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="guitars" aria-label="My Guitars & Settings">
+        <span class="tab-icon" id="tab-icon-guitars"></span>
+        <span class="tab-label">Guitars</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Bottom Sheet Modal Container -->
+  <div id="sheet-backdrop" class="sheet-backdrop hidden" aria-hidden="true">
+    <div id="sheet-panel" class="sheet-panel" role="dialog" aria-modal="true">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <h2 id="sheet-title" class="sheet-title">Modal</h2>
+        <button type="button" id="sheet-close" class="icon-close-btn" aria-label="Close"></button>
+      </div>
+      <div id="sheet-body" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for JSON Backup Restore -->
+  <input type="file" id="import-file-input" accept="application/json,.json" class="sr-only" />
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
